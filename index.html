@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 3D — Yuuka Pajama (WebGPU / WebGL)</title>
+  <script type="module" crossorigin src="./assets/index-tvVM_YyA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BP1HvTCT.css">
+</head>
+<body>
+  <div id="app">
+    <div id="stage-wrapper">
+      <div id="canvas-shell">
+        <div id="model-badge" aria-label="Model Name">Gemini</div>
+        <canvas id="viewport"></canvas>
+
+        <!-- Top-left quick camera views & settings toggle -->
+        <div id="hud-top-left">
+          <button id="settings-toggle" class="hud-btn" title="Settings">⚙ Settings</button>
+          <div id="view-pills">
+            <button class="pill active" data-view="front">Front</button>
+            <button class="pill" data-view="right">Right</button>
+            <button class="pill" data-view="back">Back</button>
+            <button class="pill" data-view="left">Left</button>
+            <button class="pill" data-view="threequarter">3/4</button>
+            <button class="pill" data-view="face">Face</button>
+          </div>
+        </div>
+
+        <!-- Settings Drawer -->
+        <div id="settings-panel" class="hidden">
+          <div class="panel-header">
+            <span>Render Settings</span>
+            <button id="settings-close" class="icon-btn">✕</button>
+          </div>
+          <label class="setting-row">
+            <span>Backend</span>
+            <select id="backend-select">
+              <option value="webgpu">WebGPU (Preferred)</option>
+              <option value="webgl">WebGL 2</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>Resolution</span>
+            <select id="resolution-select">
+              <option value="default">Default (900×1200)</option>
+              <option value="480">480p</option>
+              <option value="1080">1080p</option>
+              <option value="1280">1280p</option>
+              <option value="2k">2K (1440p)</option>
+              <option value="4k">4K (2160p)</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>Orientation</span>
+            <select id="orientation-select">
+              <option value="vertical">Vertical</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </label>
+          <div class="setting-info" id="render-stats">Backend: — | 900×1200</div>
+        </div>
+
+        <!-- Bottom-right Iteration & Score HUD -->
+        <div id="hud-bottom-right">
+          <span id="iter-badge">Iter 1 / 20</span>
+          <span class="sep">·</span>
+          <span id="score-badge">Score: --/100</span>
+        </div>
+
+        <!-- WebGPU Fallback Prompt Modal (never auto-falls back) -->
+        <div id="webgpu-modal" class="hidden">
+          <div class="modal-card">
+            <h3>WebGPU Unavailable</h3>
+            <p id="webgpu-error-msg">WebGPU could not be initialized in this browser environment.</p>
+            <div class="modal-actions">
+              <button id="btn-fallback-webgl" class="primary-btn">Fallback to WebGL</button>
+              <button id="btn-retry-webgpu" class="secondary-btn">Retry WebGPU</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
