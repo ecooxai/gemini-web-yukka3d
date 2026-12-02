@@ -308,4 +308,24 @@ window.__SET_VIEW__ = (viewName) => {
   if (renderer) renderer.render(scene, camera);
 };
 
+window.__SET_ORBIT__ = (angleRad, camY, dist, targetY, width, height, animTime = 0) => {
+  if (width && height && renderer) {
+    renderer.setPixelRatio(1);
+    renderer.setSize(width, height, false);
+    canvasEl.style.width = width + 'px';
+    canvasEl.style.height = height + 'px';
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+  character.update(animTime);
+  camera.position.set(Math.sin(angleRad) * dist, camY, Math.cos(angleRad) * dist);
+  if (controls) {
+    controls.target.set(0, targetY, 0);
+    controls.update();
+  } else {
+    camera.lookAt(0, targetY, 0);
+  }
+  if (renderer) renderer.render(scene, camera);
+};
+
 initRenderer(currentBackend);
